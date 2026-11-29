@@ -100,6 +100,24 @@ Request: `{ courseId, contactId, couponCode, quoteOnly?, returnUrl?, cancelUrl? 
 `returnUrl` and `cancelUrl` are this page's URL with `sf_payment` added; the service must check they match the allowlisted origin. An invalid coupon returns `200` with `couponApplied: false` and `discount: 0`, so the learner can still pay full price.
 
 
+### Google Analytics ecommerce events
+
+When the paid checkout is on (`data-payments-url`), the player sends GA4 ecommerce events through the page's existing `gtag`. Install the Google tag site-wide first (Power Pages content snippet `Head/Bottom`). If `gtag` is absent, blocked or consent-gated, the events are skipped and nothing breaks.
+
+| Event | When |
+| --- | --- |
+| `view_item` | The checkout modal loads its first quote |
+| `begin_checkout` | The learner clicks Pay or Enroll |
+| `purchase` | Enrollment is confirmed: after PayPal returns and the enrollment appears, or immediately for a free total |
+
+Items come from the payments quote, so a new course needs no code change: `item_id` is the course ID, `item_name` the quote's course name, `item_category` is `Online Course`, plus `price`, `discount`, `coupon`, `currency` and `value` (the total charged).
+
+- `transaction_id` is the PayPal order ID. A free enrollment (for example a 100% coupon) sends `purchase` with `value: 0` and `transaction_id` `free-<enrollment id>`.
+- Checkout details are held in `sessionStorage` while the learner is at PayPal. If they are missing on return (another browser, cleared storage), `purchase` still fires but without `value` or item price.
+- A payment PayPal holds for review and releases later does not fire `purchase`, because the learner is no longer on the page.
+- Quotes with `testMode` set `debug_mode: true`, so test purchases show in GA4 DebugView.
+- Refunds are not tracked. Record them as Refunded on the enrollment in Dataverse.
+
 ### Completion expiry
 
 If the course sets **Completion Valid Days** (`suj_completion_valid_days`), an activity counts as complete only until that many days after its **Completed On** date. After that it shows as not done, the section and overall counts drop, and the activity modal offers **Renew completion**, which moves the existing progress row's date forward (one row per activity).

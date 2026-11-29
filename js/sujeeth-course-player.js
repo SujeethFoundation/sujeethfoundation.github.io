@@ -238,6 +238,50 @@
     try { var u = new URL(raw); return u.protocol === "https:" && /(^|\.)paypal\.com$/i.test(u.hostname); } catch (_) { return false; }
   }
 
+  // Google Analytics ecommerce. Every course uses this one path, and the item comes from the
+  // payments quote, so a new course needs no code change. Silent no-op when gtag is missing
+  // (tag not installed, blocked, or no consent).
+  function track(name, params) {
+    try { if (typeof window.gtag === "function") window.gtag("event", name, params); } catch (_) {}
+  }
+  function ecommerce(quote, coupon) {
+    var params = {
+      currency: quote.currency || "USD",
+      value: Number(quote.total) || 0,
+      items: [{
+        item_id: guid(cfg.courseId),
+        item_name: quote.courseName || cfg.courseName || "Online course",
+        item_category: "Online Course",
+        price: Number(quote.price) || 0,
+        discount: Number(quote.discount) || 0,
+        quantity: 1
+      }]
+    };
+    if (coupon) { params.coupon = coupon; params.items[0].coupon = coupon; }
+    if (quote.testMode) params.debug_mode = true;
+    return params;
+  }
+  // The PayPal round trip reloads the page, so keep the checkout details (keyed by order ID)
+  // for the purchase event that fires when the learner comes back.
+  function stashCheckout(orderId, params) {
+    try { if (orderId) window.sessionStorage.setItem("sfga:" + orderId, JSON.stringify(params)); } catch (_) {}
+  }
+  function trackPurchase(transactionId, params) {
+    params = params || {};
+    params.transaction_id = transactionId;
+    if (!params.currency) params.currency = "USD";
+    if (!params.items) params.items = [{ item_id: guid(cfg.courseId), item_name: cfg.courseName || "Online course", item_category: "Online Course", quantity: 1 }];
+    track("purchase", params);
+  }
+  function trackPurchaseOnReturn(orderId) {
+    var params = null;
+    try {
+      var saved = window.sessionStorage.getItem("sfga:" + orderId);
+      if (saved) { params = JSON.parse(saved); window.sessionStorage.removeItem("sfga:" + orderId); }
+    } catch (_) {}
+    trackPurchase(orderId, params);
+  }
+
   function render(root) {
     root.replaceChildren();
     root.className = "sf-course-player";
@@ -434,6 +478,7 @@
 
       var couponApplied = "";
       var quoteData = null;
+      var viewTracked = false;
       var summary = element("dl", "sf-course-player__price-summary");
       var couponRow = element("form", "sf-course-player__coupon");
       var couponLabel = element("label", "sf-course-player__coupon-label", "Coupon code");
@@ -462,6 +507,7 @@
         setText(pay, free ? "Enroll for free" : "Pay " + money(quoteData.total, quoteData.currency) + " with PayPal");
         setText(testNote, quoteData.testMode ? "Test environment: PayPal sandbox only, no real money moves." : "");
         pay.disabled = false;
+        if (!viewTracked) { viewTracked = true; track("view_item", ecommerce(quoteData, "")); }
       }
       function quote(code) {
         busy(true); say(code ? "Checking coupon…" : "");
@@ -483,14 +529,22 @@
       });
       pay.addEventListener("click", function () {
         busy(true); say("Starting checkout…");
+        var checkoutParams = ecommerce(quoteData, couponApplied);
+        track("begin_checkout", checkoutParams);
         payments("checkout", {
           courseId: guid(cfg.courseId), contactId: guid(cfg.contactId), couponCode: couponApplied,
           returnUrl: pageUrlWith("success"), cancelUrl: pageUrlWith("cancel")
         }).then(function (data) {
           if (data.status === "enrolled") {
-            return refreshEnrollment().then(function () { drawNavigation(); drawContent(); drawPaid(body, title, dismiss); });
+            return refreshEnrollment().then(function () {
+              // Free total (for example a 100% coupon): no PayPal order, so use the enrollment ID.
+              var enrollmentId = state.enrollment && guid(value(state.enrollment, "suj_onlinecourseenrollmentid"));
+              trackPurchase("free-" + (enrollmentId || guid(cfg.courseId) + "-" + guid(cfg.contactId)), checkoutParams);
+              drawNavigation(); drawContent(); drawPaid(body, title, dismiss);
+            });
           }
           if (data.status === "redirect" && isPayPalUrl(data.approvalUrl)) {
+            stashCheckout(data.orderId, checkoutParams);
             say("Taking you to PayPal…"); window.location.assign(data.approvalUrl); return;
           }
           throw new Error("Checkout did not return a PayPal approval link.");
@@ -543,7 +597,10 @@
         if (stopped) return;
         refreshEnrollment().then(function (enrollment) {
           if (stopped) return;
-          if (enrollment) { drawNavigation(); drawContent(); drawPaid(body, title, dismiss); return; }
+          if (enrollment) {
+            if (orderId) trackPurchaseOnReturn(orderId);
+            drawNavigation(); drawContent(); drawPaid(body, title, dismiss); return;
+          }
           return paymentState().then(function (state) {
             if (stopped) return;
             if (state === "declined") { finish("Payment not completed", "PayPal declined this payment, so you were not charged and you are not enrolled. Close this window and try again, or use a different payment method."); return; }
