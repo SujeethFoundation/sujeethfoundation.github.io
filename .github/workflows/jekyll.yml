@@ -33,6 +33,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Stamp the player build
+        run: sed -i "s/__BUILD_SHA__/${GITHUB_SHA}/" js/sujeeth-course-player.js
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
