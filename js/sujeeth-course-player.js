@@ -583,9 +583,19 @@
         body.appendChild(element("p", "", "You were not charged. You can subscribe any time from a locked section."));
         return;
       }
-      body.appendChild(element("p", "", "Thanks. We're waiting for PayPal to confirm. This usually takes a few seconds."));
       var attempts = 0;
       function finish(heading, text) { setText(title, heading); body.replaceChildren(element("p", "", text)); }
+      function waiting() {
+        setText(title, "Confirming your payment");
+        body.replaceChildren(element("p", "", "Thanks. We're waiting for PayPal to confirm. This usually takes a few seconds."));
+      }
+      // Out of patience: say what is going on and let the learner re-check without reloading.
+      function timedOut() {
+        finish("Still confirming", "PayPal has not confirmed your payment yet. If you were charged, your access unlocks on its own as soon as PayPal confirms, usually within a few minutes. You do not need to pay again.");
+        var again = element("button", "sf-course-player__complete-button", "Check again"); again.type = "button";
+        again.addEventListener("click", function () { attempts = 0; waiting(); poll(); });
+        body.appendChild(again);
+      }
       // Ask PayPal (through the payments service) how this order ended, so a declined or
       // held payment gets a straight answer instead of a spinner.
       function paymentState() {
@@ -593,7 +603,7 @@
         return payments("checkout/status", { orderId: orderId, contactId: guid(cfg.contactId) })
           .then(function (data) { return data.state || "waiting"; }).catch(function () { return "waiting"; });
       }
-      (function poll() {
+      function poll() {
         if (stopped) return;
         refreshEnrollment().then(function (enrollment) {
           if (stopped) return;
@@ -605,11 +615,13 @@
             if (stopped) return;
             if (state === "declined") { finish("Payment not completed", "PayPal declined this payment, so you were not charged and you are not enrolled. Close this window and try again, or use a different payment method."); return; }
             if (state === "pending") { finish("Payment on hold", "PayPal is holding this payment for review. You have not been enrolled yet. Access unlocks automatically once PayPal releases it, usually within a day. You do not need to pay again."); return; }
-            if (++attempts >= 20) { finish("Still processing", "We haven't seen your enrollment yet. If PayPal charged you, access appears within a few minutes. Refresh this page to check, or contact us and we'll sort it out."); return; }
+            if (++attempts >= 20) { timedOut(); return; }
             window.setTimeout(poll, 3000);
           });
-        }).catch(function () { if (!stopped && ++attempts < 20) window.setTimeout(poll, 3000); });
-      })();
+        }).catch(function () { if (stopped) return; if (++attempts < 20) window.setTimeout(poll, 3000); else timedOut(); });
+      }
+      waiting();
+      poll();
     }
 
     function openActivity(activity) {
