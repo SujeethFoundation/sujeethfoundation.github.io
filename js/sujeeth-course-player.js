@@ -154,7 +154,7 @@
     var sectionUrl = api(entity.sections + "?$select=suj_onlinecoursesectionid,suj_name,suj_display_order,suj_description,suj_videourl,suj_subscription_access,_suj_prerequisite_activity_value&$filter=" + query(courseFilter) + "&$orderby=suj_display_order asc");
     var requests = [courseRequest, readAll(sectionUrl)];
     var canCheckEnrollment = Boolean(guid(cfg.contactId));
-    if (canCheckEnrollment) requests.push(readAll(enrollmentUrl(), { cache: "no-store" }));
+    if (canCheckEnrollment) requests.push(readAll(enrollmentUrl(true), { cache: "no-store" }));
     return Promise.all(requests).then(function (result) {
       state.course = result[0][0] || null;
       var days = Number(value(state.course, "suj_completion_valid_days"));
@@ -232,14 +232,22 @@
   function subscriptionLocked(section) { return Number(section.subscriptionAccess) === 100000001 && !state.enrollment; }
   function sectionLocked(section) { return prerequisiteLocked(section) || subscriptionLocked(section); }
 
-  function enrollmentUrl() {
+  function nonce() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); });
+  }
+  // fresh: add a harmless condition with a new GUID each time, so the URL is never one that a cache
+  // (browser, CDN or the portal itself) has seen, whatever its rules. Used while waiting for a purchase.
+  function enrollmentUrl(fresh) {
     var courseFilter = "_suj_online_course_value eq " + guid(cfg.courseId);
-    return api(entity.enrollments + "?$select=suj_onlinecourseenrollmentid,suj_access_status,suj_completed_on&$filter=" + query(courseFilter + " and suj_access_status eq 100000000"));
+    var filter = courseFilter + " and suj_access_status eq 100000000";
+    if (fresh) filter += " and suj_onlinecourseenrollmentid ne " + nonce();
+    return api(entity.enrollments + "?$select=suj_onlinecourseenrollmentid,suj_access_status,suj_completed_on&$filter=" + query(filter));
   }
   function refreshEnrollment() {
     if (!guid(cfg.contactId)) return Promise.resolve(null);
     // no-store: this is polled while waiting for the webhook, so an earlier empty answer must never be reused.
-    return readAll(enrollmentUrl(), { cache: "no-store" }).then(function (rows) { state.enrollment = rows[0] || null; return state.enrollment; });
+    return readAll(enrollmentUrl(true), { cache: "no-store" }).then(function (rows) { state.enrollment = rows[0] || null; return state.enrollment; });
   }
 
   // Payments service. The browser never chooses an environment or an amount: it sends the
