@@ -10,13 +10,13 @@
 (function () {
   "use strict";
 
-  // Bump on every change to this file (YYYY-MM-DD.n) so the console shows which build a page is running.
-  var PLAYER_VERSION = "2026-12-01.2";
+  // Set to the number of the PR that last changed this file, so the console shows which build a page is running.
+  var PLAYER_VERSION = "PR-44";
 
   if (window.__sjfCoursePlayerLoaded) return;
   window.__sjfCoursePlayerLoaded = true;
   window.__sjfCoursePlayerVersion = PLAYER_VERSION;
-  console.info("Sujeeth course player v" + PLAYER_VERSION);
+  console.info("Sujeeth course player " + PLAYER_VERSION);
 
   var script = document.currentScript || document.querySelector('script[src*="sujeeth-course-player"]');
   var scriptSrc = script && script.src ? script.src : "https://www.sujeeth.org/js/sujeeth-course-player.js";
