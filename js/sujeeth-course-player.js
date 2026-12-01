@@ -10,8 +10,37 @@
 (function () {
   "use strict";
 
+  // The deploy workflow stamps the commit SHA of the build into the string below. Unstamped
+  // (local or unbuilt) copies report "dev". The console then looks up which PR that commit was.
+  var BUILD_SHA = "__BUILD_SHA__";
+  var STAMPED = /^[0-9a-f]{40}$/.test(BUILD_SHA);
+  var VERSION_REPO = "SujeethFoundation/sujeethfoundation.github.io";
+
   if (window.__sjfCoursePlayerLoaded) return;
   window.__sjfCoursePlayerLoaded = true;
+  window.__sjfCoursePlayerVersion = STAMPED ? BUILD_SHA.slice(0, 7) : "dev";
+  console.info("Sujeeth course player build " + window.__sjfCoursePlayerVersion);
+  if (STAMPED) lookUpPlayerVersion();
+
+  function lookUpPlayerVersion() {
+    var key = "sfcp:version:" + BUILD_SHA;
+    function report(pr) {
+      window.__sjfCoursePlayerVersion = "PR #" + pr.number + " (" + BUILD_SHA.slice(0, 7) + ")";
+      console.info("Sujeeth course player PR #" + pr.number + ": " + pr.title + " (" + BUILD_SHA.slice(0, 7) + ")");
+    }
+    try { var saved = window.sessionStorage.getItem(key); if (saved) { report(JSON.parse(saved)); return; } } catch (_) {}
+    if (!window.fetch) return;
+    window.fetch("https://api.github.com/repos/" + VERSION_REPO + "/commits/" + BUILD_SHA + "/pulls",
+      { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (response) { return response.ok ? response.json() : []; })
+      .then(function (pulls) {
+        if (!pulls || !pulls.length) return;
+        var pr = { number: pulls[0].number, title: pulls[0].title };
+        try { window.sessionStorage.setItem(key, JSON.stringify(pr)); } catch (_) {}
+        report(pr);
+      })
+      .catch(function () {});
+  }
 
   var script = document.currentScript || document.querySelector('script[src*="sujeeth-course-player"]');
   var scriptSrc = script && script.src ? script.src : "https://www.sujeeth.org/js/sujeeth-course-player.js";
