@@ -80,7 +80,7 @@ What the modal does:
 2. On open it asks the payments service for a quote and shows price, coupon discount, and total.
 3. **Apply** re-quotes with the coupon. The service decides whether the coupon is valid; the browser never calculates a price.
 4. **Pay** creates the order. A free total enrolls immediately; otherwise the learner is sent to PayPal and returns to this page with `?sf_payment=success` (or `cancel`).
-5. On return the player polls Online Course Enrollment until the webhook has created the enrollment (up to about a minute), unlocks the sections, and shows a confirmation.
+5. On return the player polls Online Course Enrollment until the webhook has created the enrollment (up to about a minute), unlocks the sections, and shows a confirmation. If PayPal has not confirmed by then, the modal says so and offers a **Check again** button instead of a dead end.
 
 #### Payments service contract
 
