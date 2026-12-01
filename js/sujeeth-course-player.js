@@ -152,7 +152,7 @@
     var sectionUrl = api(entity.sections + "?$select=suj_onlinecoursesectionid,suj_name,suj_display_order,suj_description,suj_videourl,suj_subscription_access,_suj_prerequisite_activity_value&$filter=" + query(courseFilter) + "&$orderby=suj_display_order asc");
     var requests = [courseRequest, readAll(sectionUrl)];
     var canCheckEnrollment = Boolean(guid(cfg.contactId));
-    if (canCheckEnrollment) requests.push(readAll(enrollmentUrl()));
+    if (canCheckEnrollment) requests.push(readAll(enrollmentUrl(), { cache: "no-store" }));
     return Promise.all(requests).then(function (result) {
       state.course = result[0][0] || null;
       var days = Number(value(state.course, "suj_completion_valid_days"));
