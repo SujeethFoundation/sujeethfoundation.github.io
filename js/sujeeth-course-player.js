@@ -112,7 +112,9 @@
     options = options || {};
     options.headers = options.headers || {};
     options.headers.Accept = "application/json";
-    if (!options.method || options.method === "GET") return fetch(url, options);
+    // Learner data changes under the page (enrollment, progress), and the portal API answers can be
+    // reused from the browser cache, so a stale empty answer must never be served: always go to the server.
+    if (!options.method || options.method === "GET") { options.cache = options.cache || "no-store"; return fetch(url, options); }
     return token().then(function (csrf) {
       options.headers.__RequestVerificationToken = csrf;
       options.headers["Content-Type"] = "application/json";
