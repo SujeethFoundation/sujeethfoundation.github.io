@@ -615,16 +615,14 @@
         body.appendChild(element("p", "", "You were not charged. You can subscribe any time from a locked section."));
         return;
       }
-      var attempts = 0, seenCompleted = 0;
-      // PayPal confirms the money is captured and the webhook is creating the enrollment, but this page
-      // has not seen it. A fresh page load always does, so take the learner there once, automatically.
-      function reloadIntoCourse() {
-        var flag = "sfcp:reloaded:" + (orderId || "order");
-        try { if (window.sessionStorage.getItem(flag)) return false; window.sessionStorage.setItem(flag, "1"); } catch (_) { return false; }
+      var attempts = 0, confirmed = false;
+      // Money is captured but the webhook is still creating the enrollment: say so, and keep checking.
+      // (Do not reload the page here: it would load before the enrollment exists and stay locked.)
+      function paymentConfirmed() {
+        if (confirmed) return;
+        confirmed = true;
         setText(title, "Payment confirmed");
-        body.replaceChildren(element("p", "", "Your payment went through. Taking you to your course…"));
-        window.setTimeout(function () { window.location.replace(pageUrlWith(null)); }, 1200);
-        return true;
+        body.replaceChildren(element("p", "", "Your payment went through. We're unlocking your course now, this takes a few seconds."));
       }
       function finish(heading, text) { setText(title, heading); body.replaceChildren(element("p", "", text)); }
       function waiting() {
@@ -635,7 +633,7 @@
       function timedOut() {
         finish("Still confirming", "PayPal has not confirmed your payment yet. If you were charged, your access unlocks on its own as soon as PayPal confirms, usually within a few minutes. You do not need to pay again.");
         var again = element("button", "sf-course-player__complete-button", "Check again"); again.type = "button";
-        again.addEventListener("click", function () { attempts = 0; waiting(); poll(); });
+        again.addEventListener("click", function () { attempts = 0; confirmed = false; waiting(); poll(); });
         body.appendChild(again);
       }
       // Ask PayPal (through the payments service) how this order ended, so a declined or
@@ -655,10 +653,10 @@
           }
           return paymentState().then(function (state) {
             if (stopped) return;
-            if (state === "completed" && ++seenCompleted >= 2 && reloadIntoCourse()) return;
+            if (state === "completed") paymentConfirmed();
             if (state === "declined") { finish("Payment not completed", "PayPal declined this payment, so you were not charged and you are not enrolled. Close this window and try again, or use a different payment method."); return; }
             if (state === "pending") { finish("Payment on hold", "PayPal is holding this payment for review. You have not been enrolled yet. Access unlocks automatically once PayPal releases it, usually within a day. You do not need to pay again."); return; }
-            if (++attempts >= 20) { timedOut(); return; }
+            if (++attempts >= (confirmed ? 60 : 20)) { timedOut(); return; }
             window.setTimeout(poll, 3000);
           });
         }).catch(function (error) {
