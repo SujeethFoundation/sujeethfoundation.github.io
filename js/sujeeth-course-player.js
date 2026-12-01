@@ -120,14 +120,14 @@
     });
   }
 
-  function readAll(url) {
-    return request(url).then(function (response) {
+  function readAll(url, options) {
+    return request(url, options ? Object.assign({}, options) : undefined).then(function (response) {
       if (!response.ok) throw new Error("Could not load course data (" + response.status + ").");
       return response.json();
     }).then(function collect(data) {
       var rows = data.value || [];
       if (!data["@odata.nextLink"]) return rows;
-      return readAll(data["@odata.nextLink"]).then(function (next) { return rows.concat(next); });
+      return readAll(data["@odata.nextLink"], options).then(function (next) { return rows.concat(next); });
     });
   }
 
@@ -236,7 +236,8 @@
   }
   function refreshEnrollment() {
     if (!guid(cfg.contactId)) return Promise.resolve(null);
-    return readAll(enrollmentUrl()).then(function (rows) { state.enrollment = rows[0] || null; return state.enrollment; });
+    // no-store: this is polled while waiting for the webhook, so an earlier empty answer must never be reused.
+    return readAll(enrollmentUrl(), { cache: "no-store" }).then(function (rows) { state.enrollment = rows[0] || null; return state.enrollment; });
   }
 
   // Payments service. The browser never chooses an environment or an amount: it sends the
@@ -612,7 +613,17 @@
         body.appendChild(element("p", "", "You were not charged. You can subscribe any time from a locked section."));
         return;
       }
-      var attempts = 0;
+      var attempts = 0, seenCompleted = 0;
+      // PayPal confirms the money is captured and the webhook is creating the enrollment, but this page
+      // has not seen it. A fresh page load always does, so take the learner there once, automatically.
+      function reloadIntoCourse() {
+        var flag = "sfcp:reloaded:" + (orderId || "order");
+        try { if (window.sessionStorage.getItem(flag)) return false; window.sessionStorage.setItem(flag, "1"); } catch (_) { return false; }
+        setText(title, "Payment confirmed");
+        body.replaceChildren(element("p", "", "Your payment went through. Taking you to your course…"));
+        window.setTimeout(function () { window.location.replace(pageUrlWith(null)); }, 1200);
+        return true;
+      }
       function finish(heading, text) { setText(title, heading); body.replaceChildren(element("p", "", text)); }
       function waiting() {
         setText(title, "Confirming your payment");
@@ -642,12 +653,17 @@
           }
           return paymentState().then(function (state) {
             if (stopped) return;
+            if (state === "completed" && ++seenCompleted >= 2 && reloadIntoCourse()) return;
             if (state === "declined") { finish("Payment not completed", "PayPal declined this payment, so you were not charged and you are not enrolled. Close this window and try again, or use a different payment method."); return; }
             if (state === "pending") { finish("Payment on hold", "PayPal is holding this payment for review. You have not been enrolled yet. Access unlocks automatically once PayPal releases it, usually within a day. You do not need to pay again."); return; }
             if (++attempts >= 20) { timedOut(); return; }
             window.setTimeout(poll, 3000);
           });
-        }).catch(function () { if (stopped) return; if (++attempts < 20) window.setTimeout(poll, 3000); else timedOut(); });
+        }).catch(function (error) {
+          console.warn("Sujeeth course player: payment check failed", error);
+          if (stopped) return;
+          if (++attempts < 20) window.setTimeout(poll, 3000); else timedOut();
+        });
       }
       waiting();
       poll();
