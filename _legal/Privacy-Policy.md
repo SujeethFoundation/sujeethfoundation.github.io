@@ -53,8 +53,10 @@ We use this information to understand requests, search Foundation and approved p
 
 We may process technical information such as the address from which a request reaches the service, request paths, status codes, and rate-limit events to maintain and protect the service. The address may belong to the AI assistant provider rather than the individual user. Search plans and results may be cached for up to one hour. The service may also keep redacted questions and search outcomes for 90 days to identify where its search needs improvement. Redaction does not guarantee that information is anonymous.
 
-**Draft: confirm the active retention period for infrastructure logs, applicable Azure AI retention settings, and deletion capabilities before publishing.** Microsoft describes its AI processing, safety monitoring, and feature-specific storage in its [data privacy documentation](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy). Those provider practices do not determine retention settings for the Foundation's own logs.
+Application Insights-related log tables normally retain data for 90 days by default; other Azure Monitor tables can have different default retention periods. Microsoft Azure may process requests for safety and abuse monitoring. The MCP server's AI requests disable stored Responses API history; this does not eliminate all service-side processing or retention. See [Microsoft's data privacy documentation](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy) for its service practices.
+
+**Draft: verify the actual Azure tables and their effective retention settings, and confirm the deletion process before publishing.**
 
 For support, privacy, or deletion requests, contact the Foundation through [its LinkedIn page](https://www.linkedin.com/company/sujeeth-org/). We will consider requests in accordance with applicable law and the capabilities of the service.
 
-Last updated: [DATE TO CONFIRM]
+Last updated: December 2, 2026
