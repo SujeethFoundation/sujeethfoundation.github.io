@@ -22,7 +22,7 @@ At The Sujeeth Foundation, we are committed to protecting the privacy and securi
 - We may share your personal information with third-party service providers who assist us in operating our website, processing donations, or providing specific services. These service providers are bound by contractual obligations to handle your information securely and use it only for the purposes specified by us.
 
 4. Data Retention
-- In order to benchmark and improve the services we provide, we retain activity information indefinately.  In order to delete your account with us you can use self-service process available from the "Profile" page or contact us.
+- To benchmark and improve our programs, we retain program participation information, such as Career Circle attendance and participation, indefinitely. Career Compass search and diagnostic records have separate retention periods described below. To request deletion of your account, use the self-service process on the "Profile" page or contact us.
   
 5. Security Measures
 - We have implemented appropriate technical and organizational security measures to protect your personal information against unauthorized access, loss, misuse, or alteration. However, please be aware that no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
