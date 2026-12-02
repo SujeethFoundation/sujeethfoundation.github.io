@@ -50,4 +50,4 @@ AI-generated answers can contain mistakes or omit context. Check important infor
 
 The Foundation provides Career Compass without charge. Your AI assistant or internet provider may have its own terms or charges. See our [Privacy Policy](https://www.sujeeth.org/legal/Privacy-Policy/) for information about data handling. For support, contact us through [the Foundation's LinkedIn page](https://www.linkedin.com/company/sujeeth-org/).
 
-Last updated: [DATE TO CONFIRM]
+Last updated: December 2, 2026
