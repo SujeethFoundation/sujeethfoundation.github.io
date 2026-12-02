@@ -16,4 +16,12 @@ For help with Career Compass, Career Circles, or another Sujeeth Foundation serv
 
 Tell us what you need and, if you’re reporting a problem, what you were trying to do. Please do not send passwords, payment card information, government identification numbers, or health information.
 
+## Report a security concern
+
+If you find a problem that could expose someone's information or let someone misuse Career Compass or our website, email [hello@sujeeth.org](mailto:hello@sujeeth.org) with "Security" in the subject line. Describe what you found and how to reproduce it. Do not include anyone's personal information.
+
+## Troubleshooting Career Compass
+
+See "If something doesn't work" in the [Career Compass guide](/career-compass.md) for connection problems and common messages.
+
 See our [Privacy Policy](/legal/Privacy-Policy/) for information about how we handle data.

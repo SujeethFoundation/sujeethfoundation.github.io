@@ -42,12 +42,12 @@ By using the Programs Portal, you acknowledge that you have read, understood, an
 
 ## Career Compass
 
-This policy also applies to Career Compass and the Sujeeth Foundation MCP service when accessed through an AI assistant. Career Compass searches Foundation resources and approved public sources to support career exploration and preparation. It does not submit job applications, accept offers, or contact employers for you.
+This policy also applies to Career Compass and the Sujeeth Foundation MCP service when accessed through an AI assistant. Sections 1 through 8 above describe the Programs Portal. For Career Compass, this section is the policy, and the portal opt-in sharing in section 6 does not apply to Career Compass searches. Career Compass searches Foundation resources and approved public sources to support career exploration and preparation. It does not submit job applications, accept offers, or contact employers for you.
 
 Use the service lawfully and respect other people's privacy. Do not attempt unauthorized access or interfere with the service. Do not enter passwords, payment card information, government identifiers, health information, or another person's private information in a search request.
 
 AI-generated answers can contain mistakes or omit context. Check important information against the linked source and confirm current requirements directly with the relevant organization. Career Compass provides general career information; it does not guarantee a job or replace individual professional judgment.
 
-The Foundation provides Career Compass without charge. Your AI assistant or internet provider may have its own terms or charges. See our [Privacy Policy](https://www.sujeeth.org/legal/Privacy-Policy/) for information about data handling. For support, contact us through [the Foundation's LinkedIn page](https://www.linkedin.com/company/sujeeth-org/).
+The Foundation provides Career Compass without charge. Your AI assistant or internet provider may have its own terms or charges. See our [Privacy Policy](https://www.sujeeth.org/legal/Privacy-Policy/) for information about data handling. For support, email [hello@sujeeth.org](mailto:hello@sujeeth.org) or see our [Support page](/legal/Support/).
 
 Last updated: December 2, 2026

@@ -24,7 +24,7 @@ Two delivery paths:
 |---|---|---|
 | `sujeethfoundation.github.io` | Website, wiki, Discussions, course player JS, Power Pages CSS | Jekyll, JS, CSS |
 | `chat` | Chat agent API behind the site widget | Azure Functions, Python v2 |
-| `mcp` | MCP server (Career Compass, a.k.a. "Sujeeth Foundation Graph") | Azure Functions, custom handler |
+| `mcp` | MCP server (Career Compass) | Azure Functions, custom handler |
 | `ontology` | Concept graph and governance (`ontology/ontology.json`) | Azure Functions, Python v2 |
 | `websearch` | Crawler plus hybrid search over approved domains | Azure Functions, Python v2 |
 | `wikisearch` | BM25 search over the GitHub wiki | Azure Functions, Python v2 |
@@ -49,7 +49,7 @@ Two delivery paths:
 
 The widget (`js/sujeeth-chat-widget.js`, `js/foundry-chat-connection.js`, on sujeeth.org and Power Pages) calls the chat app at `/api/chat`. The chat app calls the Foundry agent `Sujeeth-Foundation-Web` (model GPT-6 Luna) using its managed identity. The agent has two tools:
 
-1. The MCP server "Sujeeth Foundation Graph" for knowledge and career questions.
+1. The MCP server "Career Compass" for knowledge and career questions.
 2. The Dataverse MCP connector for program data, through the Foundry connection `Sujeeth-Foundation-Back-End`.
 
 Chat repo files: `chat_blueprint.py`, `chat_stream.py` (SSE), `chat_attachments.py`, `enrich.py` (ontology question enrichment), `ontology_copy.py` (nightly 08:00 UTC copy). Origin, CORS and rate-limit settings use the `CHAT_*` prefix.
@@ -132,7 +132,7 @@ Every repo's README opens with the same "Platform architecture" block (what the 
 
 - [sujeethfoundation.github.io](https://github.com/SujeethFoundation/sujeethfoundation.github.io/blob/main/README.md): website, wiki, Power Pages CSS
 - [chat](https://github.com/SujeethFoundation/chat/blob/main/README.md): chat agent API
-- [mcp](https://github.com/SujeethFoundation/mcp/blob/main/README.md): MCP server (Sujeeth Foundation Graph)
+- [mcp](https://github.com/SujeethFoundation/mcp/blob/main/README.md): MCP server (Career Compass)
 - [ontology](https://github.com/SujeethFoundation/ontology/blob/main/README.md): concept graph and Feelings API
 - [websearch](https://github.com/SujeethFoundation/websearch/blob/main/README.md): crawler and hybrid search
 - [wikisearch](https://github.com/SujeethFoundation/wikisearch/blob/main/README.md): wiki search
