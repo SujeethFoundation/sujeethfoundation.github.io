@@ -2,7 +2,7 @@
 layout: post
 title: Privacy Policy
 date: 2023-05-18 00:00:00 -0600
-excerpt: We collect personal information voluntarily provided through our website for donation processing and scholarship applications. Your information may be shared with third-party service providers, and scholarship application data is retained for twelve months. You have the right to review, update, or delete your personal information and can exercise your right to be forgotten through our website portal or by contacting us directly.
+excerpt: How the Foundation handles information collected through its website and Career Compass.
 ---
 At The Sujeeth Foundation, we are committed to protecting the privacy and security of your personal information. This privacy statement explains how we collect, use, and protect the information you provide to us through our website. By using our website and submitting your personal information, you consent to the practices described in this statement.
 
@@ -12,7 +12,7 @@ At The Sujeeth Foundation, we are committed to protecting the privacy and securi
 2. Use of Personal Information
 - We may use the personal information you provide for the following purposes:
         - Processing and managing your donations, including sharing relevant information with our third-party donation processor.
-        - Providing access to scholarship applications and other services available through our website.
+        - Providing access to services available through our website.
         - Communicating with you about our programs, events, and updates that may be of interest to you.
         - Analyzing website usage and trends to improve our website and enhance user experience.
         - Complying with legal obligations and protecting our rights and the rights of our users.
@@ -44,4 +44,17 @@ At The Sujeeth Foundation, we are committed to protecting the privacy and securi
 
 If you have any questions or concerns regarding this privacy statement or our privacy practices, please contact us using the information provided on our website.
 
-Last updated: November 30, 2024
+
+## Career Compass and the MCP service
+
+Career Compass helps users find career guidance through an AI assistant. When the assistant uses our service, it may send a search question, related search terms, page URLs, and brief career-related context. This information may include personal information if you choose to include it. Please do not include passwords, payment card information, government identifiers, health information, or another person's private information in search requests.
+
+We use this information to understand requests, search Foundation and approved public resources, return results, operate and secure the service, and diagnose problems. Microsoft Azure provides hosting, search, storage, and AI processing for the service. Depending on the request, search text may be processed by an Azure-hosted AI model and the Foundation's search services. Your AI assistant provider separately handles the information you provide to it under its own privacy policy.
+
+We may process technical information such as the address from which a request reaches the service, request paths, status codes, and rate-limit events to maintain and protect the service. The address may belong to the AI assistant provider rather than the individual user. Search plans and results may be cached for up to one hour. The service may also keep redacted questions and search outcomes to identify where its search needs improvement. Redaction does not guarantee that information is anonymous.
+
+**Draft: confirm the active production retention period for outcome records and infrastructure logs, applicable Azure AI retention settings, and deletion capabilities before publishing.** Microsoft describes its AI processing, safety monitoring, and feature-specific storage in its [data privacy documentation](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy). Those provider practices do not determine retention settings for the Foundation's own logs.
+
+For support, privacy, or deletion requests, contact the Foundation through [its LinkedIn page](https://www.linkedin.com/company/sujeeth-org/). We will consider requests in accordance with applicable law and the capabilities of the service.
+
+Last updated: [DATE TO CONFIRM]
