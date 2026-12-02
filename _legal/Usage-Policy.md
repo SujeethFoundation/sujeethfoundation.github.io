@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Programs Portal Usage Policy
+title: Programs Portal and Career Compass Usage Policy
 date: 2023-05-18 00:00:00 -0600
-excerpt: Our Programs Portal is meant for students to apply for scholarships, sign up for events, and access training. Participants are expected to treat each other with respect and support. Any threatening or negative behavior may result in removal from the portal.
+excerpt: Guidelines for using the Programs Portal and Career Compass responsibly.
 ---
 This usage policy outlines the guidelines for using the Programs Portal to ensure a positive and supportive environment for all participants. By accessing and using the portal, you agree to comply with the following terms:
 
 1. Purpose of the Portal:
-The Programs Portal is intended for students to apply for scholarships, sign up for meetups, conferences, and access provided training. It is a platform for educational and collaborative purposes, fostering a supportive community.
+The Programs Portal is intended for students to sign up for meetups and conferences and access provided training. It is a platform for educational and collaborative purposes, fostering a supportive community.
 
 2. Respectful and Supportive Environment:
 We expect all participants to treat each other with respect and support. Engage in positive and constructive interactions, offering assistance and encouragement to fellow students. Discrimination, harassment, bullying, or any form of disrespectful behavior will not be tolerated.
@@ -39,4 +39,15 @@ This usage policy may be updated from time to time to reflect changes in our pra
 
 By using the Programs Portal, you acknowledge that you have read, understood, and agreed to abide by this usage policy. Let's create a positive and supportive learning environment together!
 
-Last updated: June 25, 2023
+
+## Career Compass
+
+This policy also applies to Career Compass and the Sujeeth Foundation MCP service when accessed through an AI assistant. Career Compass searches Foundation resources and approved public sources to support career exploration and preparation. It does not submit job applications, accept offers, or contact employers for you.
+
+Use the service lawfully and respect other people's privacy. Do not attempt unauthorized access or interfere with the service. Do not enter passwords, payment card information, government identifiers, health information, or another person's private information in a search request.
+
+AI-generated answers can contain mistakes or omit context. Check important information against the linked source and confirm current requirements directly with the relevant organization. Career Compass provides general career information; it does not guarantee a job or replace individual professional judgment.
+
+The Foundation provides Career Compass without charge. Your AI assistant or internet provider may have its own terms or charges. See our [Privacy Policy](https://www.sujeeth.org/legal/Privacy-Policy/) for information about data handling. For support, contact us through [the Foundation's LinkedIn page](https://www.linkedin.com/company/sujeeth-org/).
+
+Last updated: [DATE TO CONFIRM]
