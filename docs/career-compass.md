@@ -26,6 +26,22 @@ The service is available through the Model Context Protocol (MCP):
 
 `https://mcp.sujeeth.org/mcp`
 
+## Example questions
+
+- "How do I prepare for my first informational interview?"
+- "What happens in week 3 of a Career Circle?"
+- "How do I follow up after an interview without sounding pushy?"
+- "What does a mentor do in a Career Circle?"
+- "Help me turn my class project into a resume bullet."
+
+## If something doesn't work
+
+- **The assistant can't connect.** Check that the address is exactly `https://mcp.sujeeth.org/mcp`. In Claude, custom connectors require a paid plan.
+- **It says it can only help with careers and the Foundation.** Your question did not match a career topic or something the Foundation offers. Rephrase it around the career question you have.
+- **Answers look thin or cut off.** Results are excerpts. Ask the assistant to read the full page behind a result.
+- **Requests are refused for being too frequent.** Wait a minute and try again.
+- **Still stuck.** Email [hello@sujeeth.org](mailto:hello@sujeeth.org) or see the [Support page](https://www.sujeeth.org/legal/Support/). Tell us what you asked and what happened. Leave out personal information.
+
 ## For agents and browsers
 
 Agents can find the service in the [agent catalog](https://www.sujeeth.org/.well-known/ai-catalog.json), which lists the public Career Compass MCP service and Foundation resources.

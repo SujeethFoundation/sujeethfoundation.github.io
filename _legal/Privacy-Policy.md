@@ -55,6 +55,6 @@ We may process technical information such as the address from which a request re
 
 The MCP service's Application Insights request and trace tables retain data for 90 days in total, including 30 days in the interactive tier. The Foundation uses Azure's default settings for its website-search and wiki-search services; other Azure Monitor tables can have different default retention periods. Microsoft Azure may process requests for safety and abuse monitoring. The MCP server's AI requests disable stored Responses API history; this does not eliminate all service-side processing or retention. See [Microsoft's data privacy documentation](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy) for its service practices.
 
-For support, privacy, or deletion requests, contact the Foundation through [its LinkedIn page](https://www.linkedin.com/company/sujeeth-org/). We will consider requests in accordance with applicable law and the capabilities of the service.
+For support, privacy, or deletion requests, email [hello@sujeeth.org](mailto:hello@sujeeth.org) or use the other options on our [Support page](/legal/Support/). We will consider requests in accordance with applicable law and the capabilities of the service.
 
 Last updated: December 2, 2026
