@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /docs
 Disallow: /subscribe
 Disallow: /legal
 Disallow: /wol
@@ -10,4 +11,4 @@ Sitemap: https://sujeeth.org/sitemap.xml
 Agentmap: https://www.sujeeth.org/.well-known/ai-catalog.json
 
 # AI content-use preferences (emerging Content Signals convention)
-Content-Signal: ai-train=no, search=yes, ai-input=yes
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
