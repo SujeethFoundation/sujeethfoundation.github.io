@@ -2,7 +2,7 @@
 layout: post
 title:  "Craft Your Narrative: Avi Sujeeth"
 description: "How Avi Sujeeth used perseverance, storytelling, and adaptability to build his career, with tips for students on narrative and career pivots."
-image: /img/og/og-spot-avi.png
+image: /img/og/og-spot-avi.png?v=2
 date:   2023-09-14 00:00:00 -0600
 categories: [spotlight]
 excerpt: "Avi Sujeeth's relied on perseverance, strategic storytelling, and adaptability to launch and grow his career. Discover practical tips for students on building a compelling narrative, embracing career pivots, and aligning career decisions with core values."

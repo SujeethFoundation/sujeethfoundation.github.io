@@ -2,7 +2,7 @@
 layout: post
 title:  "Find Your Why: Valerie Bergman"
 description: "How Valerie Bergman went from software engineer to Microsoft Field Sales Specialist by aligning passion with profession, with advice for students."
-image: /img/og/og-spot-valerie.png
+image: /img/og/og-spot-valerie.png?v=2
 date:   2025-03-06 00:00:00 -0600
 categories: [spotlight]
 excerpt: "Valerie Bergman aligned passion with profession, strategic networking, and continuous learning on her inspiring journey from software engineer to Microsoft Field Sales Specialist. Get practical advice on building experience, embracing challenges, and staying authentic."

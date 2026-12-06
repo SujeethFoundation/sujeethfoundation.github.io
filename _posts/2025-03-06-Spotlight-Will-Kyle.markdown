@@ -2,7 +2,7 @@
 layout: post
 title:  "Stepping Stones: Will Kyle"
 description: "How Will Kyle went from selling steel buildings to Enterprise Sales Leader at AWS, with tips for students on making the most of a first job."
-image: /img/og/og-spot-will.png
+image: /img/og/og-spot-will.png?v=2
 date:   2025-03-06 00:00:00 -0600
 categories: [spotlight]
 excerpt: "Will Kyle shares how perseverance, mentorship, and strategic networking helped him navigate challenges and achieve success in his journey from selling steel buildings to becoming an Enterprise Sales Leader at AWS. Learn practical tips for students on building experience, embracing opportunities, and making the most of their first job."

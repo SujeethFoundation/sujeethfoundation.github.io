@@ -2,7 +2,7 @@
 layout: post
 title: "Week 5: Tell a story, not a label"
 description: "Week 5 of Career Circles: answer interview questions with stories, not labels, using STAR (Situation, Task, Action, Result)."
-image: /img/og/og-week-5.png
+image: /img/og/og-week-5.png?v=2
 date: 2026-10-03
 categories: career
 excerpt: "Job titles and phrases like 'customer obsessed' are labels. They sound meaningful but are ambiguous, and a product manager can do very different work at different companies. Don't answer interview questions with a label. Tell a story, and use a formula like STAR (Situation, Task, Action, Result) if you're not sure how. Treat each application and interview as an experiment: notice what worked, change one thing, and try again."

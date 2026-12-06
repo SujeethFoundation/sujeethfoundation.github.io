@@ -2,7 +2,7 @@
 layout: post
 title:  "Start Small: Laurel Dzneladze"
 description: "How Laurel Dzneladze turned an unpaid marketing role into a full-time job at Johnson Controls, with tips for students on starting small."
-image: /img/og/og-spot-laurel.png
+image: /img/og/og-spot-laurel.png?v=2
 date:   2025-03-06 00:00:00 -0600
 categories: [spotlight]
 excerpt: "Laurel Dzneladze leveraged adaptability, networking, and continuous learning to go from an unpaid marketing role to a full-time position at Johnson Controls. Discover practical tips for students on building experience, embracing challenges, and navigating their career paths effectively."

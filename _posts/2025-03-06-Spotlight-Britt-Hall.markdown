@@ -2,7 +2,7 @@
 layout: post
 title:  "Yes Now, Learn It Later: Britt Hall"
 description: "How Britt Hall moved from journalism to corporate leadership through adaptability and networking, with tips for students on building experience."
-image: /img/og/og-spot-britt.png
+image: /img/og/og-spot-britt.png?v=2
 date:   2025-03-06 00:00:00 -0600
 categories: [spotlight]
 excerpt: "Britt Hall's adaptability, resilience, and strategic networking took her from journalism to corporate leadership. Discover practical tips for students on building experience, embracing change, and aligning their careers with their passions and strengths."
