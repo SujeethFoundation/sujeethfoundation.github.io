@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "Career Compass: Ask Your AI Assistant, Get Answers from Career Circles"
+description: "Career Compass connects your AI assistant to Career Circles content. It's free, needs no account, and answers with links to its sources."
+image: /img/og/og-compass.png
 date: 2026-12-02
 categories: career
 excerpt: "Career Compass connects the AI assistant you already use to what the Foundation has written for Career Circles. Ask about interviews, networking or what happens in a given week, and the assistant answers with links to the pages it used. It is free, needs no account, and only reads. Connect it with one web address and ask one real question this week."

@@ -1,6 +1,8 @@
 ---
 layout: post
 title:  "Adaptability: Marta Texidor's Key"
+description: "How Marta Texidor went from software developer to Director of Customer Success at Microsoft, with tips on networking and common ground."
+image: /img/og/og-spot-marta.png
 date:   2023-10-05 00:00:00 -0600
 categories: [spotlight]
 excerpt: "Marta Texidor developed adaptability, networking, and a positive attitude to go from software developer to Director of Customer Success at Microsoft. Discover practical tips for students on embracing diversity, finding common ground, and navigating their career paths effectively."

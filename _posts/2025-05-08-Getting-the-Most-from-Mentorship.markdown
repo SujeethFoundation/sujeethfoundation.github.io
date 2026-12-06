@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Getting the Most from Mentorship"
+description: "Skeptical about mentorship? Career Circles give you clarity, connection, and a career you want, not another class."
 date:   2025-05-08 00:00:00 -0600
 categories: [career]
 excerpt: "Feeling skeptical about mentorship? Career Circles aren't just another class—they're your path to clarity, connection, and a career you actually want."

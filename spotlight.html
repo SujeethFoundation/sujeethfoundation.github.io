@@ -1,16 +1,18 @@
 ---
 layout: blogsection
 permalink: /blog/spotlight
-title: Spotlight 
-excerpt: Career stories from Sujeeth Foundation mentors. Learn from their journey. Map your own career.
+title: "Mentor career stories"
+excerpt: "Career stories from our mentors, from retail sales to Microsoft and AWS, and the practical lessons students can take from each."
+image: /img/og/og-spotlight.png
 skip: true
+heading: "Spotlight"
 ---
 <main class="page-area" aria-label="Content">
   <div class="wrapper">          
 
 <div class="home">
   {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
+    <h1 class="page-heading">{{ page.heading | default: page.title }}</h1>
   {%- endif -%}
 
   <ul class="post-list">

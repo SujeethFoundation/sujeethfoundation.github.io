@@ -1,6 +1,8 @@
 ---
 layout: post
 title:  "Prepare and Adapt: Dave D'Abate"
+description: "How Dave D'Abate went from retail sales consultant at AT&T to Account Executive, with tips for students on relationships and learning."
+image: /img/og/og-spot-dave.png
 date:   2025-03-06 00:00:00 -0600
 categories: [spotlight]
 excerpt: "Dave D'Abate relied on relationships, continuous learning, and adaptability to go from retail sales consultant at AT&T to Account Executive. Discover practical tips for students on building experience, embracing challenges, and navigating their career paths effectively."

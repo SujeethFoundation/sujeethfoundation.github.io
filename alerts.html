@@ -1,16 +1,17 @@
 ---
 layout: blogsection
 permalink: /blog/alerts
-title: Alerts
-excerpt: Updates on the Sujeeth Foundation's march to help students unlock the opportunity of education.
+title: "News and alerts"
+excerpt: "Announcements and policy updates from The Sujeeth Foundation."
 skip: true
+heading: "Alerts"
 ---
 <main class="page-area" aria-label="Content">
   <div class="wrapper">          
 
 <div class="home">
   {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
+    <h1 class="page-heading">{{ page.heading | default: page.title }}</h1>
   {%- endif -%}
 
   <ul class="post-list">

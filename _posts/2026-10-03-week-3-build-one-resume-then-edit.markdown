@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "Week 3: Build one resume, then edit it"
+description: "Week 3 of Career Circles: build one base resume, then edit it for each job. The interview gets you the job, so practice there too."
+image: /img/og/og-week-3.png
 date: 2026-10-03
 categories: career
 excerpt: "A resume gets you in the door, but the interview gets you the job. A resume sent with no connection behind it rarely works, so don't spend time perfecting yours at the expense of networking, following up, and interview practice. Take one week to build a base resume with every experience and outcome you can claim, then edit it down for each job. Make your claim, back it up with your experience, and aim your LinkedIn profile at the audience you want to reach."
