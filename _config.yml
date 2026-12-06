@@ -77,3 +77,11 @@ collections:
 # Publish machine-readable agent discovery files from Jekyll.
 include:
   - .well-known
+
+# Keep individual student feedback pages out of search results
+defaults:
+  - scope:
+      path: ""
+      type: feedbacks
+    values:
+      robots: "noindex"
