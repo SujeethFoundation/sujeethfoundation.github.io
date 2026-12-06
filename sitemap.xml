@@ -1,51 +1,27 @@
+---
+layout: null
+sitemap: false
+---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- comment -%}
+    Key pages are listed by hand (priority, no lastmod: Google ignores a lastmod it cannot trust).
+    Posts are generated from _posts, newest first, so a new post appears here when it is published.
+    Pages that are noindex or blocked in robots.txt are not listed.
+  {%- endcomment -%}
+  {%- assign key_pages = "/|1.0,/partner|0.9,/volunteer|0.9,/circle|0.9,/blog/|0.9,/blog/career|0.8,/blog/spotlight|0.8,/blog/alerts|0.8" | split: "," -%}
+  {%- for entry in key_pages -%}
+    {%- assign parts = entry | split: "|" %}
   <url>
-    <loc>https://www.sujeeth.org/</loc>
-    <lastmod>2025-04-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <loc>{{ parts[0] | absolute_url }}</loc>
+    <priority>{{ parts[1] }}</priority>
   </url>
+  {%- endfor -%}
+  {%- for post in site.posts %}
   <url>
-    <loc>https://www.sujeeth.org/partner</loc>
-    <lastmod>2025-04-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+    <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://www.sujeeth.org/volunteer</loc>
-    <lastmod>2025-04-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.sujeeth.org/circle</loc>
-    <lastmod>2025-04-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-    <url>
-    <loc>https://www.sujeeth.org/blog/</loc>
-    <lastmod>2025-04-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.sujeeth.org/blog/career</loc>
-    <lastmod>2025-04-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sujeeth.org/blog/spotlight</loc>
-    <lastmod>2025-04-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sujeeth.org/blog/alerts</loc>
-    <lastmod>2025-04-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
+  {%- endfor %}
 </urlset>

@@ -7,7 +7,7 @@ Disallow: /blog/announcements
 Disallow: /joinvolunteer
 Disallow: /joinpartner
 Disallow: /stories
-Sitemap: https://sujeeth.org/sitemap.xml
+Sitemap: https://www.sujeeth.org/sitemap.xml
 Agentmap: https://www.sujeeth.org/.well-known/ai-catalog.json
 
 # AI content-use preferences (emerging Content Signals convention)
