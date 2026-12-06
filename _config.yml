@@ -83,7 +83,7 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /img/og/og-default.png
+      image: /img/og/og-default.png?v=2
   - scope:
       path: ""
       type: feedbacks
