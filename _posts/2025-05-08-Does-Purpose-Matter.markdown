@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Does Purpose Matter?"
+description: "Stuck in your job search? Build a career hypothesis, balance exploration with action, and turn self-discovery into an advantage."
 date:   2025-05-08 00:00:00 -0600
 categories: [career]
 excerpt: "Feeling stuck in your job search? Learn how to build a career hypothesis, balance exploration with action, and turn self-discovery into your greatest competitive advantage."

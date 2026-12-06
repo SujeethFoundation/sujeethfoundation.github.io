@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Coat of Arms"
+description: "Reflect on your past, present, and future with the Build Your Coat of Arms exercise to find purpose and direction."
 date: 2025-04-09
 categories: career
 excerpt: "Students can uncover purpose and direction by reflecting on their past, present, and future using the 'Build Your Coat of Arms' exercise."

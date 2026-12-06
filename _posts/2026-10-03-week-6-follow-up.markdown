@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Week 6: Turn a no into a lesson"
+description: "Week 6 of Career Circles: after an interview, thank them and ask one honest question about your fit. Turn a no into a lesson."
 date: 2026-10-03
 categories: career
 excerpt: "The best follow-up turns a no into a learning experience. Most outreach gets silence, so treat silence as an unstated no and change your approach instead of repeating it. After an interview, thank the person and ask one honest question about how they saw your fit, so you can learn and adjust. Keep the relationships you build during your search, and reach out when you don't need anything."

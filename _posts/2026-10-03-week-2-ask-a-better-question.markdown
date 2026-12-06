@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Week 2: Ask A Better Question"
+description: "Week 2 of Career Circles: use AI to find questions worth asking, and learn how people match their jobs to their purpose."
 date: 2026-10-03
 categories: career
 excerpt: "'Tell me about your day' asks someone to do work and gets a generic answer. 'Tell me about an opportunity you recently worked on' gets a story. A real question comes from genuine curiosity about something that doesn't make sense to you, not something you can look up. This week you'll use AI to find questions worth asking, and use them to learn how people match their job to their purpose. The ideal job is something you're good at, can get paid for, the world needs, and you love. Most first jobs only cover the paycheck, and a career is how people move toward the rest."

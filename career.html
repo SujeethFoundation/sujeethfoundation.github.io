@@ -1,16 +1,17 @@
 ---
 layout: blogsection
 permalink: /blog/career
-title: Career
-excerpt: Job Seeker Tips, Tricks, and Best Practices from the Sujeeth Foundation
+title: "Career tips for students"
+excerpt: "Practical posts on resumes, networking, interviews, and follow-up, drawn from the Career Circles curriculum."
 skip: true
+heading: "Career"
 ---
 <main class="page-area" aria-label="Content">
   <div class="wrapper">          
 
 <div class="home">
   {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
+    <h1 class="page-heading">{{ page.heading | default: page.title }}</h1>
   {%- endif -%}
 
   <ul class="post-list">

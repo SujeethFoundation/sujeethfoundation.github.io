@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "How to Add Value to a Network You Just Started"
+description: "Add value to a new network by replying to what people post. Pick one person, read their last three posts, and reply to one."
 date: 2026-10-25
 categories: career
 excerpt: "Students add value to a network by responding to what people already post, not by asking for something. YouSpot helps by finding posts on your chosen topics, flagging authors you already know, and pulling their work history and company background so your reply or outreach is specific. Start small: pick one person, read their last three posts, and reply to one with something you actually thought."

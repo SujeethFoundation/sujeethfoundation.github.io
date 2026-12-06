@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "The Work Out Loud Archives"
+description: "John Stepper's twelve-week Working Out Loud guides: build relationships, make contributions, improve visibility, and grow your network."
 date:   2023-06-03 00:00:00 -0600
 categories: [career]
 excerpt: "John Stepper's WOL guides, which provide a structured approach for individuals to implement the WOL practice. These guides span a twelve-week period and cover various aspects of building relationships, making contributions, refining communication, improving visibility, articulating a vision, developing habits, and expanding one's network."

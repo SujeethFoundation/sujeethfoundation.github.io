@@ -1,5 +1,6 @@
 ---
 title: "Explore Career Paths with ChatGPT"
+description: "Use ChatGPT to explore career paths: a hands-on approach to curiosity and planning, built on what the internet already knows."
 excerpt: "Use what the internet knows.  A hands-on, growth-oriented look at career planning. Foster exploration, curiosity, and strategic thinking."
 date: 2025-04-09
 layout: post
