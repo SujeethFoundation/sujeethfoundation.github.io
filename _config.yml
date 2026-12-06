@@ -82,6 +82,10 @@ include:
 defaults:
   - scope:
       path: ""
+    values:
+      image: /img/og/og-default.png
+  - scope:
+      path: ""
       type: feedbacks
     values:
       robots: "noindex"

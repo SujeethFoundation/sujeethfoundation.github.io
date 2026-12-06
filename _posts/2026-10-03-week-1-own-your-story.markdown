@@ -2,6 +2,7 @@
 layout: post
 title: "Week 1: Own your story"
 description: "Week 1 of Career Circles: meet your circle, talk about trust, and build your Coat of Arms, the first draft of your story."
+image: /img/og/og-week-1.png
 date: 2026-10-03
 categories: career
 excerpt: "People hire you for what you can do. Your background is the proof. A strong story says what you want to do and uses your family, classes, clubs, and volunteer work to show why you're credible. Telling it is uncomfortable because it's a form of vulnerability, so don't armor up. In session you'll meet your circle, talk about trust using Brené Brown's work, and build your Coat of Arms, the first draft of your story."

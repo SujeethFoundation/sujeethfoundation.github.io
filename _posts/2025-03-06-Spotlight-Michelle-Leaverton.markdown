@@ -2,6 +2,7 @@
 layout: post
 title:  "Adaptability: Michelle Leaverton"
 description: "How Michelle Leaverton moved from project management at Dell to nonprofit leadership and her own business, with tips for students."
+image: /img/og/og-spot-michelle.png
 date:   2025-03-06 00:00:00 -0600
 categories: [spotlight]
 excerpt: "Michelle Leaverton showcased her resilience and adaptability as she transitioned from corporate project management at Dell Technologies to nonprofit leadership and ministry, and eventually launched her own business, Collateral Designs. Discover practical tips for students on building experience, embracing challenges, and making a positive impact in their professional lives."

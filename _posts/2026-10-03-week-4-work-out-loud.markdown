@@ -2,6 +2,7 @@
 layout: post
 title: "Week 4: Work Out Loud"
 description: "Week 4 of Career Circles: networking is one-on-one conversations at scale. Contribute in small ways and share your work out loud."
+image: /img/og/og-week-4.png
 date: 2026-10-03
 categories: career
 excerpt: "Networking is one-on-one conversations at scale. Find the right people and contribute to them in small ways: connect, like a post, set up an informational interview. Share what you're doing out loud, like the job you applied for and why it excited you, or one thing you learned from a recent informational. When you work out loud, you start a conversation someone else can continue."
