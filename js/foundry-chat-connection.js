@@ -48,8 +48,8 @@
   function appendInline(parent, text) {
     let last = 0;
     let match;
-    INLINE.lastIndex = 0;
-    while ((match = INLINE.exec(text)) !== null) {
+    const pattern = new RegExp(INLINE.source, "g");  // one per call: nested calls must not share lastIndex
+    while ((match = pattern.exec(text)) !== null) {
       if (match.index > last) {
         parent.appendChild(document.createTextNode(text.slice(last, match.index)));
       }
@@ -57,7 +57,7 @@
         parent.appendChild(makeLink(match[2], match[1]));
       } else if (match[3]) {
         const strong = document.createElement("strong");
-        strong.textContent = match[3];
+        appendInline(strong, match[3]);  // parse links and italics nested inside bold
         parent.appendChild(strong);
       } else if (match[4]) {
         const code = document.createElement("code");
@@ -65,12 +65,12 @@
         parent.appendChild(code);
       } else if (match[5]) {
         const em = document.createElement("em");
-        em.textContent = match[5];
+        appendInline(em, match[5]);      // parse links nested inside italics
         parent.appendChild(em);
       } else if (match[6]) {
         parent.appendChild(makeLink(match[6], match[6]));
       }
-      last = INLINE.lastIndex;
+      last = pattern.lastIndex;
     }
     if (last < text.length) {
       parent.appendChild(document.createTextNode(text.slice(last)));
