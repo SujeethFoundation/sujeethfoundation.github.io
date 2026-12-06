@@ -89,3 +89,8 @@ defaults:
       type: feedbacks
     values:
       robots: "noindex"
+  - scope:
+      path: ""
+      type: alerts
+    values:
+      robots: "noindex"
