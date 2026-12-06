@@ -9,7 +9,7 @@ sitemap: false
     Posts are generated from _posts, newest first, so a new post appears here when it is published.
     Pages that are noindex or blocked in robots.txt are not listed.
   {%- endcomment -%}
-  {%- assign key_pages = "/|1.0,/partner|0.9,/volunteer|0.9,/circle|0.9,/blog/|0.9,/blog/career|0.8,/blog/spotlight|0.8,/blog/alerts|0.8" | split: "," -%}
+  {%- assign key_pages = "/|1.0,/partner|0.9,/volunteer|0.9,/circle|0.9,/blog/|0.9,/blog/career|0.8,/blog/spotlight|0.8" | split: "," -%}
   {%- for entry in key_pages -%}
     {%- assign parts = entry | split: "|" %}
   <url>
