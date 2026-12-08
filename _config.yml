@@ -76,7 +76,19 @@ collections:
 
 # Keep the documentation check out of the published site. docs/ is
 # published as noindex pages, but the script and its exemptions are not part of the site.
+# Setting `exclude:` REPLACES Jekyll's default list, so the defaults are repeated here.
+# Without them the build walks vendor/bundle and fails on the gems' own template files.
 exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
   - tools/
   - AGENTS.md
 
