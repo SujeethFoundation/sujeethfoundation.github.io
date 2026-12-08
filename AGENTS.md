@@ -8,3 +8,4 @@ Read README.md first. This repo follows, and holds, the [Sujeeth Foundation docu
 - Docs hold names and locations. Never put secrets, connection strings or personal data in them.
 - Exemptions to the standard go in `tools/docs_check.json` with a reason, and nowhere else.
 - Run `python3 tools/docs_check.py .` before you open a pull request.
+- Work with this org's GitHub repos directly: attach the repo to the session (`add_repo`), then use `git` and `gh`. Don't go through the YouSpot GitHub connector to read or search them.
