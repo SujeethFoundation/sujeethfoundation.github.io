@@ -1,0 +1,13 @@
+{
+  "max_age_days": 90,
+  "internal_docs": [
+    "docs/github.md",
+    "docs/dataverse.md",
+    "docs/platform-architecture.md",
+    "docs/platform-data-model-and-portal.md"
+  ],
+  "exempt": {},
+  "draft_docs": [
+    "docs/business-architecture.md"
+  ]
+}

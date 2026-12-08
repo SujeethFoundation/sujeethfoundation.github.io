@@ -96,28 +96,26 @@ This repo holds the public website at sujeeth.org (Jekyll on GitHub Pages), the 
 | `_posts/`, `_alerts/`, `_feedbacks/`, `impact/`, `report/`, `whitepaper/` | Posts, alerts, student feedback, impact reports and the whitepaper |
 | `js/` | Chat widget (`sujeeth-chat-widget.js`, `foundry-chat-connection.js`), course player (`sujeeth-course-player.js`), `theme.js` |
 | `css/` | Site styles, plus `css/powerpages/` for the stylesheets the portal uses |
-| `architecture/` | How the platform works: repos and Azure services, the Dataverse data model and portal, and the business model |
-| `docs/` | Technical notes, for example the course player |
+| `docs/` | The documentation standards, how the platform works (repos and Azure services, the Dataverse data model and portal, the business model) and technical notes such as the course player |
+| `tools/` | `docs_check.py`, the documentation check every repo runs |
 
 To preview the site locally, install Ruby and run `bundle install` then `bundle exec jekyll serve`.
 
-## Platform architecture
+## Documentation
 
-The Sujeeth Foundation helps college students network into their first job through Career Circles, a six-week mentorship program. Students, mentors and partners use two front ends, the static site at sujeeth.org and a Power Pages portal, both on one Dataverse environment. Azure Function apps add chat, knowledge search, payments, short links and texting. The Dataverse side (Base Camp, circles, book requests, surveys, credentials, the Career Ascent course) ships as Dataverse solutions and has no repo.
+This repo follows the [Sujeeth Foundation documentation standard](https://github.com/SujeethFoundation/sujeethfoundation.github.io/blob/main/docs/github.md), and it holds the standard for every repo in the org.
 
-| Repo (README) | Role |
+| Doc | Covers |
 |---|---|
-| [`sujeethfoundation.github.io`](https://github.com/SujeethFoundation/sujeethfoundation.github.io/blob/main/README.md) | Website at sujeeth.org, wiki, Discussions, course player and Power Pages CSS |
-| [`chat`](https://github.com/SujeethFoundation/chat/blob/main/README.md) | Chat API behind the site's assistant widget |
-| [`mcp`](https://github.com/SujeethFoundation/mcp/blob/main/README.md) | MCP server (Career Compass) that AI assistants use to search Foundation knowledge |
-| [`ontology`](https://github.com/SujeethFoundation/ontology/blob/main/README.md) | Concept graph and governance: concepts, approved domains, Feelings API |
-| [`websearch`](https://github.com/SujeethFoundation/websearch/blob/main/README.md) | Crawler and hybrid search over ontology-approved websites |
-| [`wikisearch`](https://github.com/SujeethFoundation/wikisearch/blob/main/README.md) | Keyword search over the GitHub wiki |
-| [`payments`](https://github.com/SujeethFoundation/payments/blob/main/README.md) | PayPal checkout and webhook for online courses |
-| [`shortener`](https://github.com/SujeethFoundation/shortener/blob/main/README.md) | Link shortener for go.sujeeth.org |
-| [`acs-sms-bot`](https://github.com/SujeethFoundation/acs-sms-bot/blob/main/readme.md) | Texting through Azure Communication Services |
+| [`docs/github.md`](docs/github.md) | The rules every repo follows, and the contracts and seams between repos |
+| [`docs/dataverse.md`](docs/dataverse.md) | The Dataverse environment, its contracts and its seams. Dataverse has no repo |
+| [`docs/platform-architecture.md`](docs/platform-architecture.md) | The repo list, Azure apps and how they connect |
+| [`docs/platform-data-model-and-portal.md`](docs/platform-data-model-and-portal.md) | Dataverse tables, solutions and the Power Pages portal |
+| [`docs/business-architecture.md`](docs/business-architecture.md) | Vision, assumptions and tests |
 
-Architecture docs, in the website repo's `architecture/` folder: [platform architecture](https://github.com/SujeethFoundation/sujeethfoundation.github.io/blob/main/architecture/platform-architecture.md) (repos, Azure apps, how they connect), [data model and portal](https://github.com/SujeethFoundation/sujeethfoundation.github.io/blob/main/architecture/platform-data-model-and-portal.md) (Dataverse tables, solutions, Power Pages) and [business architecture](https://github.com/SujeethFoundation/sujeethfoundation.github.io/blob/main/architecture/business-architecture.md) (vision, assumptions, tests). This block is the same in every repo's README; the canonical copy is in the platform architecture doc.
+Every internal doc is `noindex` and `skip`, and carries a `Last verified` date. `noindex` hides a page from search; it does not make it private, so these docs hold names and locations and never secret values.
+
+**Check the docs.** `python3 tools/docs_check.py .` runs the standard against this repo. Every other repo runs the same script from this repo's `main` branch through `.github/workflows/docs-check.yml`, so a rule changed here applies everywhere. Exemptions are in `tools/docs_check.json`, each with a reason.
 
 **This repo:** the website, wiki and front-end code. The Power Pages portal and the chat widget load JavaScript and CSS from here.
 

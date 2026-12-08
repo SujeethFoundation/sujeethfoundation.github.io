@@ -129,7 +129,7 @@ It needs the Power Pages Web API site settings (see the data model doc), table p
 
 ## Repo READMEs
 
-Every repo's README opens with the same "Platform architecture" block (what the platform is, all nine repos, links to these docs) so any repo works as an entry point. Run, deploy and settings detail lives in the READMEs; this doc holds the map. Release history for `ontology` and `websearch` is in a `CHANGELOG.md` in each repo.
+Every repo's README links to this doc and to the [documentation standard](github.md), and does not copy the repo list. Run, deploy and settings detail lives in the READMEs; this doc holds the map. Release history for `ontology` and `websearch` is in a `CHANGELOG.md` in each repo. The Dataverse side is covered in [dataverse.md](dataverse.md).
 
 - [sujeethfoundation.github.io](https://github.com/SujeethFoundation/sujeethfoundation.github.io/blob/main/README.md): website, wiki, Power Pages CSS
 - [chat](https://github.com/SujeethFoundation/chat/blob/main/README.md): chat agent API
