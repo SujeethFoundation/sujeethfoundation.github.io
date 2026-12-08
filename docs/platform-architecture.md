@@ -102,7 +102,7 @@ Routes: `GET /api/health`, `POST /api/checkout` (quote, PayPal order, or $0 enro
 - `POST /api/shorten` needs a function key (used by Power Automate).
 - `/manage`, `/api/links` and CSV import/export are Entra-protected.
 - Storage: Azure Table Storage, `RowKey` is the code.
-- Files: `function_app.py`, `link_service.py`, `storage.py`, `identity_policy.py`, `infrastructure/main.bicep`, `connector/openapi.json`, `migration/MIGRATION-REPORT.md`.
+- Files: `function_app.py`, `link_service.py`, `storage.py`, `identity_policy.py`, `infrastructure/main.bicep`, `connector/openapi.json`, `migration/rebrandly-import-template.csv`.
 - Open item: the Rebrandly migration is waiting on a Rebrandly CSV export.
 
 ## acs-sms-bot (texting)

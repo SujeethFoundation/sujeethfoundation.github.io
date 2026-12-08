@@ -6,7 +6,11 @@
     "docs/platform-architecture.md",
     "docs/platform-data-model-and-portal.md"
   ],
-  "exempt": {},
+  "exempt": {
+    "acs-sms-bot": {
+      "tests-exist": "Two small functions with no tests yet. The README says so under Tests. Remove this exemption when tests exist."
+    }
+  },
   "draft_docs": [
     "docs/business-architecture.md"
   ]
