@@ -74,6 +74,12 @@ collections:
 #   - vendor/gems/
 #   - vendor/ruby/
 
+# Keep the documentation check out of the published site. docs/ is
+# published as noindex pages, but the script and its exemptions are not part of the site.
+exclude:
+  - tools/
+  - AGENTS.md
+
 # Publish machine-readable agent discovery files from Jekyll.
 include:
   - .well-known
